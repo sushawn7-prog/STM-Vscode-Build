@@ -53,3 +53,39 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# STM32 / CMake / PlatformIO build output
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CMakeUserPresets.json
+.ninja_deps
+.ninja_log
+build.ninja
+.pio/
+*.bin
+*.axf
+*.lst
+*.s19
+*.srec
+
+# Local tools, IDE state and temporary files
+.tools/
+.cache/
+.metadata/
+.settings/
+.mxproject
+.vscode/*.local.json
+/Projects/PlatformIO_Blink/.vscode/c_cpp_properties.json
+/Projects/PlatformIO_Blink/.vscode/launch.json
+*.uvguix.*
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+Thumbs.db
+.DS_Store

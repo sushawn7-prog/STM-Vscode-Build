@@ -1,0 +1,86 @@
+{
+    "version": "2.0.0",
+    "options": { "cwd": "${workspaceFolder}" },
+    "tasks": [
+        {
+            "label": "STM32: 配置 Debug",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "Debug"],
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 只编译 (Build)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "Debug", "--parallel"],
+            "dependsOn": ["STM32: 配置 Debug"],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "STM32: 编译并烧录 (OpenOCD / CMSIS-DAP)",
+            "type": "process",
+            "command": "openocd",
+            "args": [
+                "-f", "openocd/cmsis-dap.cfg",
+                "-c", "program build/Debug/02_GPIO_Button_LED.elf verify reset exit"
+            ],
+            "dependsOn": ["STM32: 只编译 (Build)"],
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 编译并烧录 (OpenOCD / ST-Link)",
+            "type": "process",
+            "command": "openocd",
+            "args": [
+                "-f", "openocd/stlink.cfg",
+                "-c", "program build/Debug/02_GPIO_Button_LED.elf verify reset exit"
+            ],
+            "dependsOn": ["STM32: 只编译 (Build)"],
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 测试 ST-Link 连接 (CubeProgrammer)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile", "-ExecutionPolicy", "RemoteSigned",
+                "-File", "${workspaceFolder}/scripts/cubeprogrammer.ps1", "-ConnectOnly"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 编译并烧录 (CubeProgrammer / ST-Link)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile", "-ExecutionPolicy", "RemoteSigned",
+                "-File", "${workspaceFolder}/scripts/cubeprogrammer.ps1",
+                "-Firmware", "${workspaceFolder}/build/Debug/02_GPIO_Button_LED.elf"
+            ],
+            "dependsOn": ["STM32: 只编译 (Build)"],
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 编译并烧录 (CubeProgrammer / UART)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile", "-ExecutionPolicy", "RemoteSigned",
+                "-File", "${workspaceFolder}/scripts/cubeprogrammer.ps1",
+                "-Firmware", "${workspaceFolder}/build/Debug/02_GPIO_Button_LED.elf",
+                "-Port", "${input:uartPort}"
+            ],
+            "dependsOn": ["STM32: 只编译 (Build)"],
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "uartPort",
+            "type": "promptString",
+            "description": "进入 STM32 系统 Bootloader 后，输入 USB 转串口端口号，例如 COM5"
+        }
+    ]
+}

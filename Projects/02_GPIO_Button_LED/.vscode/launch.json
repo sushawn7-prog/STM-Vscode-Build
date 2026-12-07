@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "STM32F103C8: CMSIS-DAP / OpenOCD",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/02_GPIO_Button_LED.elf",
+            "preLaunchTask": "STM32: 只编译 (Build)",
+            "device": "STM32F103C8",
+            "configFiles": ["openocd/cmsis-dap.cfg"],
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "STM32F103C8: ST-Link / OpenOCD",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/02_GPIO_Button_LED.elf",
+            "preLaunchTask": "STM32: 只编译 (Build)",
+            "device": "STM32F103C8",
+            "configFiles": ["openocd/stlink.cfg"],
+            "runToEntryPoint": "main"
+        }
+    ]
+}
